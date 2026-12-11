@@ -12,6 +12,7 @@ try {
         $env:CARGO_HOME = "$tools/cargo"
         $env:RUSTUP_HOME = "$tools/rustup"
         $env:T3CODE_DESKTOP_UPDATE_REPOSITORY = 'runreason/t3code'
+        $env:RUNREASON_SKIP_PREBUILT_CACHE = '1'
         pnpm exec vp run dist:desktop:win:x64
     } else {
         $env:ANDROID_HOME = "$tools/android-sdk"

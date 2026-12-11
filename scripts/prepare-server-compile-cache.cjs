@@ -15,6 +15,10 @@ module.exports = async ({ appOutDir, electronPlatformName, arch, packager }) => 
     console.log("[server-compile-cache] Skipping untrusted bundle");
     return;
   }
+  if (electronPlatformName === "win32" && process.env.RUNREASON_SKIP_PREBUILT_CACHE === "1") {
+    console.log("[server-compile-cache] Using normal runtime compilation for the personal build");
+    return;
+  }
   const targetArch = ["ia32", "x64", "armv7l", "arm64", "universal"][arch];
   const runsWithRosetta =
     electronPlatformName === "darwin" &&
