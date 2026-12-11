@@ -36,7 +36,8 @@ try {
         foreach ($entry in $properties.GetEnumerator()) {
             [Environment]::SetEnvironmentVariable("ORG_GRADLE_PROJECT_android.injected.signing.$($entry.Key)", $entry.Value)
         }
-        .\gradlew.bat :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --max-workers=3
+        # The APK embeds its JS bundle. The fork disables Expo OTA updates, so it needs no OTA manifest.
+        .\gradlew.bat :app:assembleRelease --init-script "$repo/scripts/personal-android.gradle" -PreactNativeArchitectures=arm64-v8a --no-daemon --max-workers=3
     }
 } finally {
     foreach ($key in $properties.Keys) {

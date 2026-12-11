@@ -19,7 +19,7 @@ Test the merged build, then push custom to origin. Both installable artifacts us
 
 [Task handoffs](task-handoffs/)
 
-Reviewed 2026-12-11.
+For desktop live preview, put the pinned Node and pnpm from .local-tools on PATH, then run pnpm exec vp run dev:desktop. The [development guide](docs/operations/00_development.md) covers mobile Metro and development-client installation.
 
 ## Build on this PC
 
@@ -29,3 +29,7 @@ From PowerShell 7, run one of these commands from the repository root.
     ./scripts/build-personal.ps1 Android
 
 The Windows build targets x64 and uses the native Windows host. A WSL-enabled installer additionally needs the matching Linux CLI archive. The Android build targets 64-bit ARM phones. Its private signing key and Windows-user-encrypted password are under %LOCALAPPDATA%/RunreasonCode/Signing.
+
+On this Windows checkout, the Android SDK uses Ninja 1.13.2 in cmake/3.22.1/bin for long pnpm paths. The Windows build uses the Spectre-mitigated x64 MSVC libraries. Both compilers run locally. Windows installer output is in release/. Android release output is in apps/mobile/android/app/build/outputs/apk/release/.
+
+Reviewed 2026-12-11.

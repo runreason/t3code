@@ -1,0 +1,20 @@
+// Personal builds use Android's embedded JS bundle. Keep the Expo task's output
+// directory registered with Android Gradle Plugin while OTA updates are disabled.
+gradle.beforeProject { project ->
+    if (project.path == ':app') {
+        project.tasks.configureEach { task ->
+            if (task.name == 'createReleaseUpdatesResources') {
+                task.actions.clear()
+                task.doLast {
+                    def manifest = project.file('src/main/AndroidManifest.xml').text
+                    if (!manifest.contains('android:name="expo.modules.updates.ENABLED" android:value="false"')) {
+                        throw new GradleException('The personal build requires Expo OTA updates to be disabled.')
+                    }
+                    def assets = task.assetDir.get().asFile
+                    project.delete(assets)
+                    assets.mkdirs()
+                }
+            }
+        }
+    }
+}
